@@ -7,14 +7,13 @@ use App\Models\Task;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Str;
 
 class CommentAdded extends Notification
 {
     use Queueable;
 
-    public function __construct(public Comment $comment, public Task $task)
-    {
-    }
+    public function __construct(public Comment $comment, public Task $task) {}
 
     public function via(object $notifiable): array
     {
@@ -24,9 +23,9 @@ class CommentAdded extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('New Comment on: ' . $this->task->title)
-            ->greeting('Hello ' . $notifiable->name . '!')
-            ->line($this->comment->user->name . ' commented on **' . $this->task->title . '**:')
-            ->line('"' . \Illuminate\Support\Str::limit($this->comment->body, 200) . '"');
+            ->subject('New Comment on: '.$this->task->title)
+            ->greeting('Hello '.$notifiable->name.'!')
+            ->line($this->comment->user->name.' commented on **'.$this->task->title.'**:')
+            ->line('"'.Str::limit($this->comment->body, 200).'"');
     }
 }

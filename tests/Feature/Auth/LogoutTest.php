@@ -11,7 +11,7 @@ class LogoutTest extends TestCase
         $admin = $this->actingAsOrgAdmin();
         $token = $admin->createToken('test')->plainTextToken;
 
-        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+        $response = $this->withHeader('Authorization', 'Bearer '.$token)
             ->postJson('/api/v1/auth/logout');
 
         $response->assertOk()

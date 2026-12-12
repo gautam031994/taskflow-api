@@ -19,9 +19,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
  */
 class TaskAttachmentController extends Controller
 {
-    public function __construct(private TaskAttachmentService $attachmentService)
-    {
-    }
+    public function __construct(private TaskAttachmentService $attachmentService) {}
 
     /**
      * List Attachments

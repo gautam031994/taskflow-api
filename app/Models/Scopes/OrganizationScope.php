@@ -12,7 +12,7 @@ class OrganizationScope implements Scope
     public function apply(Builder $builder, Model $model): void
     {
         if (Auth::check()) {
-            $builder->where($model->getTable() . '.organization_id', Auth::user()->organization_id);
+            $builder->where($model->getTable().'.organization_id', Auth::user()->organization_id);
         }
     }
 }

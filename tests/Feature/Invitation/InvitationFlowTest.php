@@ -62,7 +62,7 @@ class InvitationFlowTest extends TestCase
 
         // Act as unauthenticated
         auth()->forgetGuards();
-        
+
         $response = $this->postJson("/api/v1/invitations/{$token}/accept", [
             'name' => 'New User',
             'password' => 'password123',

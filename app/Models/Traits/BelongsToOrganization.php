@@ -9,7 +9,7 @@ trait BelongsToOrganization
 {
     public static function bootBelongsToOrganization(): void
     {
-        static::addGlobalScope(new OrganizationScope());
+        static::addGlobalScope(new OrganizationScope);
 
         static::creating(function ($model) {
             if (Auth::check() && empty($model->organization_id)) {

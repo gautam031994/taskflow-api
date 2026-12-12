@@ -8,11 +8,13 @@ use App\Http\Requests\Task\UpdateTaskRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\User;
 use App\Notifications\TaskAssigned;
 use App\Services\TaskService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @group Tasks
@@ -21,9 +23,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 class TaskController extends Controller
 {
-    public function __construct(private TaskService $taskService)
-    {
-    }
+    public function __construct(private TaskService $taskService) {}
 
     /**
      * List Tasks (within project)
@@ -64,6 +64,8 @@ class TaskController extends Controller
     {
         $this->authorize('view', $project);
 
+        $validated = $request->validated();
+        $this->ensureOrgAssignee($validated['assigned_to'] ?? null, $request->user()->organization_id);
         $task = $this->taskService->create([
             ...$request->validated(),
             'project_id' => $project->id,
@@ -156,5 +158,13 @@ class TaskController extends Controller
         $tasks = $this->taskService->myTasks($request);
 
         return TaskResource::collection($tasks);
+    }
+
+    private function ensureOrgAssignee($assigneeID, $orgId)
+    {
+        $ok = User::withoutGlobalScopes()->where('id', $assigneeID)->where('organization_id', $orgId)->exists();
+        if ($assigneeID && ! $ok) {
+            throw ValidationException::withMessages(['assigned_to' => ['invlaid org user.']]);
+        }
     }
 }

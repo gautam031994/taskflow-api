@@ -104,7 +104,7 @@ class ProjectCrudTest extends TestCase
     {
         $admin = $this->actingAsOrgAdmin();
         $org = $admin->organization;
-        
+
         $user = $this->actingAsOrgUser($org, 'user');
 
         $response = $this->postJson('/api/v1/projects', [

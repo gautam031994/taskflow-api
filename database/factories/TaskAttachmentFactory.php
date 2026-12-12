@@ -20,8 +20,8 @@ class TaskAttachmentFactory extends Factory
             'organization_id' => $organization,
             'task_id' => Task::factory()->state(['organization_id' => $organization]),
             'uploaded_by' => User::factory()->for($organization),
-            'file_name' => fake()->word() . '.pdf',
-            'file_path' => 'attachments/' . fake()->uuid() . '.pdf',
+            'file_name' => fake()->word().'.pdf',
+            'file_path' => 'attachments/'.fake()->uuid().'.pdf',
             'file_size' => fake()->numberBetween(1024, 10485760),
             'mime_type' => 'application/pdf',
         ];

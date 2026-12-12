@@ -20,7 +20,7 @@ class ProjectService
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
 
@@ -43,6 +43,7 @@ class ProjectService
     public function update(Project $project, array $data): Project
     {
         $project->update($data);
+
         return $project->fresh();
     }
 

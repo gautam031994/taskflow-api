@@ -23,7 +23,7 @@ abstract class TestCase extends BaseTestCase
     {
         $organization = Organization::create(array_merge([
             'name' => 'Test Organization',
-            'slug' => 'test-org-' . uniqid(),
+            'slug' => 'test-org-'.uniqid(),
         ], $orgAttributes));
 
         $admin = User::withoutGlobalScopes()->create(array_merge([
@@ -52,14 +52,14 @@ abstract class TestCase extends BaseTestCase
         if (! $organization) {
             $organization = Organization::create([
                 'name' => 'Test Organization',
-                'slug' => 'test-org-' . uniqid(),
+                'slug' => 'test-org-'.uniqid(),
             ]);
         }
 
         $user = User::withoutGlobalScopes()->create(array_merge([
             'organization_id' => $organization->id,
             'name' => 'Test User',
-            'email' => 'user-' . uniqid() . '@test.com',
+            'email' => 'user-'.uniqid().'@test.com',
             'password' => 'password',
         ], $userAttributes));
 

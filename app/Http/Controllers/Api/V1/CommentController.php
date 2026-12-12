@@ -21,9 +21,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 class CommentController extends Controller
 {
-    public function __construct(private CommentService $commentService)
-    {
-    }
+    public function __construct(private CommentService $commentService) {}
 
     /**
      * List Comments

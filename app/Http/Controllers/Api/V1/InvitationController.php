@@ -20,9 +20,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 class InvitationController extends Controller
 {
-    public function __construct(private InvitationService $invitationService)
-    {
-    }
+    public function __construct(private InvitationService $invitationService) {}
 
     /**
      * List Invitations

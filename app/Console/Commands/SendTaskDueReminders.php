@@ -9,6 +9,7 @@ use Illuminate\Console\Command;
 class SendTaskDueReminders extends Command
 {
     protected $signature = 'tasks:send-due-reminders';
+
     protected $description = 'Send reminders for tasks due within 24 hours';
 
     public function handle(): int
@@ -23,6 +24,10 @@ class SendTaskDueReminders extends Command
 
         $count = 0;
         foreach ($tasks as $task) {
+            $mismatch = $task->project && $task->assignee->organization_id !== $task->project->organization_id;
+            if (! $task->assignee || $mismatch) {
+                continue;
+            }
             $task->assignee->notify(new TaskDueReminder($task));
             $count++;
         }

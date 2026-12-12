@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Task;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreTaskRequest extends FormRequest
 {
@@ -13,13 +14,17 @@ class StoreTaskRequest extends FormRequest
 
     public function rules(): array
     {
+        $orgId = $this->user()?->organization_id;
+
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'status' => ['sometimes', 'in:todo,in_progress,in_review,done,cancelled'],
             'priority' => ['sometimes', 'in:low,medium,high,urgent'],
-            'assigned_to' => ['nullable', 'exists:users,id'],
-            'parent_task_id' => ['nullable', 'exists:tasks,id'],
+            'assigned_to' => ['nullable', Rule::exists('users', 'id')
+                ->where('organization_id', $orgId)],
+            'parent_task_id' => ['nullable', Rule::exists('tasks', 'id')
+                ->where('organization_id', $orgId)],
             'due_date' => ['nullable', 'date'],
             'position' => ['sometimes', 'integer', 'min:0'],
         ];

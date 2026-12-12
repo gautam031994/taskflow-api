@@ -10,7 +10,6 @@ use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -41,7 +40,7 @@ class AuthController extends Controller
         return DB::transaction(function () use ($request) {
             $organization = Organization::create([
                 'name' => $request->organization_name,
-                'slug' => Str::slug($request->organization_name) . '-' . Str::random(5),
+                'slug' => Str::slug($request->organization_name).'-'.Str::random(5),
             ]);
 
             $user = User::withoutGlobalScopes()->create([

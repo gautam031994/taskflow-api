@@ -59,6 +59,7 @@ class TaskService
         }
 
         $task->update($data);
+
         return $task->fresh();
     }
 
@@ -78,7 +79,7 @@ class TaskService
             $search = $request->search;
             $q->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         });
     }

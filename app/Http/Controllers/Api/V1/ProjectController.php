@@ -19,9 +19,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  */
 class ProjectController extends Controller
 {
-    public function __construct(private ProjectService $projectService)
-    {
-    }
+    public function __construct(private ProjectService $projectService) {}
 
     /**
      * List Projects

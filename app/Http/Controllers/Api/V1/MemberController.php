@@ -51,6 +51,9 @@ class MemberController extends Controller
         if ($user->id === $user->organization->owner_id) {
             return response()->json(['message' => 'Cannot remove the organization owner.'], 422);
         }
+        if ($user->hasRole('admin') && $this->isLastAdmin($user)) {
+            return response()->json(['message' => 'can not remove last admin'], 422);
+        }
 
         $user->tokens()->delete();
         $user->delete();
@@ -73,11 +76,21 @@ class MemberController extends Controller
             return response()->json(['message' => 'You cannot change your own role.'], 422);
         }
 
+        if ($user->hasRole('admin') && $request->role !== 'admin' && $this->isLastAdmin($user)) {
+            return response()->json(['message' => 'can not demote last admin.']);
+        }
         $user->syncRoles([$request->role]);
 
         return response()->json([
             'message' => 'Role updated successfully.',
             'data' => new UserResource($user->load('roles')),
         ]);
+    }
+
+    private function isLastAdmin(User $u)
+    {
+        return User::withoutGlobalScopes()->where('organization_id', $u->organization_id)
+            ->whereHas('roles', fn ($q) => $q->where('name', 'admin'))
+            ->count() <= 1;
     }
 }
